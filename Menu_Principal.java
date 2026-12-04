@@ -119,7 +119,7 @@ public class Menu_Principal{
                             break;
                         }
                         
-                        
+                        sc.nextLine();
                         
                 case 2:
                         if(registrado == true){
@@ -134,8 +134,8 @@ public class Menu_Principal{
                                     System.out.println("Servicio no reconocido, vuelve a intentarlo.");
                                 }
                             } while (!tiposervicio.equalsIgnoreCase("Basico") && !tiposervicio.equalsIgnoreCase("Básico") && !tiposervicio.equalsIgnoreCase("Pesado") );
-                        
-                        
+                                                         
+
                             do{ 
                                 System.out.println(" Peso de la ropa (Kg) ");
                                 if (sc.hasNextDouble()) {
@@ -196,7 +196,7 @@ public class Menu_Principal{
                             System.out.println("Precio por kg: $" + precioPorKg);
                             System.out.println("Método de pago: " + metodopago);
                             // mi parte de calculos 
-                            System.out.println("Subtotal: $" + subtotal);
+                   sc.nextLine();          System.out.println("Subtotal: $" + subtotal);
                             System.out.println("Descuento: -$" + descuento);
                             System.out.println("IVA: +$" + iva);
                             System.out.println("Total: $" + total);
@@ -231,7 +231,11 @@ public class Menu_Principal{
                             do{
                                 System.out.println("1• Volver");
                                 opContinuar = sc.nextInt();
-                                if(opContinuar != 1){
+                                if(opContinuar != 1){precioPorKg = obtenerPrecioPorKg(tiposervicio);
+                            subtotal = calcularSubtotal(peso, precioPorKg);
+                            iva = calcularIVA(subtotal);
+                            descuento = calcularDescuento(subtotal, peso);
+                            total = calcularTotal(subtotal, descuento, iva);
                                     System.out.println("Opcion erronea");
                                 }
                             }while(opContinuar != 1);
