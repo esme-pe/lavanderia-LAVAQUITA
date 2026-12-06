@@ -1,3 +1,8 @@
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.io.IOException;
 import java.util.Scanner;
 
 public class Menu_Principal{
@@ -327,8 +332,46 @@ public class Menu_Principal{
         pagosMetodo[contadorServicios] = metodoPago;
         totales[contadorServicios] = total;
         contadorServicios++;
-    }
 
+        // Guarda el registro en reportes.txt separado por punto y coma
+     try {
+            FileWriter fw = new FileWriter("reportes.txt", true);
+            PrintWriter pw = new PrintWriter(fw);
+            pw.println(nombre + ";" + numcel + ";" + peso + ";" + tipoServicio + ";" + metodoPago + ";" + total);
+            pw.close();
+        } catch (IOException e) {
+            System.out.println("Error al guardar el registro.");
+        }
+    }
+    
+
+
+
+    public static void cargarRegistros(){
+    String linea;
+    try {                                                     //try
+        FileReader fr = new FileReader("reportes.txt");
+        BufferedReader br = new BufferedReader(fr);
+        
+
+        while((linea = br.readLine()) != null && contadorServicios < MAX_REGISTROS){
+            if(!linea.trim().isEmpty()){
+                String[] datos = linea.split(";");
+                nombres[contadorServicios] = datos[0];
+                telefonos[contadorServicios] = datos[1];
+                pesos[contadorServicios] = Double.parseDouble(datos[2]);
+                servicios[contadorServicios] = datos[3];
+                pagosMetodo[contadorServicios] = datos[4];
+                totales[contadorServicios] = Double.parseDouble(datos[5]);
+                contadorServicios++;
+            }
+        }
+
+        br.close();
+    } catch (IOException e) {                                          //catch
+        System.out.println("Error al cargar los registros.");
+    }
+    }
 
     
     public static void reiniciarDatos(){
@@ -378,6 +421,7 @@ public class Menu_Principal{
 
 
     public static void main(String args[]){
+        cargarRegistros();
         int opMainMenu = 0;       
         do{
             menuPrincipal();
@@ -439,4 +483,4 @@ public class Menu_Principal{
         }while(opMainMenu != 5);
             sc.close();
     }
-}    
+}
