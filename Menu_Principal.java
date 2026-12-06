@@ -3,6 +3,7 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.PrintWriter;
 import java.io.IOException;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Menu_Principal{
@@ -130,7 +131,7 @@ public class Menu_Principal{
             System.out.println(" Peso de la ropa (Kg): ");
             if (sc.hasNextDouble()) {
                 peso = sc.nextDouble();   
-                if (peso <= 0 && peso >= 50) {
+                if (peso <= 0 || peso >= 50) {
                     System.out.println("El peso debe ser mayor a 0 y maximo 50 kg.");
                 }
             } else {
@@ -138,7 +139,7 @@ public class Menu_Principal{
                 sc.nextLine(); 
                 peso = 0;
             }
-        } while (peso <= 0);
+        } while (peso <= 0 || peso >= 50);
     
         sc.nextLine();
 
@@ -394,8 +395,13 @@ public class Menu_Principal{
         do{
             System.out.print("1• Continuar     ");
             System.out.println("2• Cancelar");
+        try {
             opcion = sc.nextInt();
             sc.nextLine();
+        } catch (InputMismatchException e) {
+            System.out.println("No puedes ingresar letras, selecciona una opcion valida (1 o 2).");
+            sc.nextLine(); // Limpiar el buffer de entrada
+        }
             if(opcion > 2 || opcion <= 0){
                 System.out.println("Opcion erronea");
             }
@@ -407,14 +413,19 @@ public class Menu_Principal{
 
 
     public static void volver(){
-        int opcion;
+        int opcion = 0;
         do{     
             System.out.println("1• Volver");
-            opcion = sc.nextInt();
-            sc.nextLine();
-            if(opcion != 1){
-                System.out.println("Opcion erronea");
+            try {
+                opcion = sc.nextInt();
+                sc.nextLine();
+            } catch (InputMismatchException e) {
+                System.out.println("No puedes ingresar letras, selecciona \"1\" para volver.");
+                sc.nextLine(); // Limpiar el buffer de entrada
             }
+                if(opcion != 1){
+                    System.out.println("Opcion erronea");
+                }
         }while(opcion != 1);
     }
 
