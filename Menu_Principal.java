@@ -3,11 +3,21 @@ import java.util.Scanner;
 public class Menu_Principal{
     static Scanner sc = new Scanner(System.in);
 
-    static final double PRECIO_BASICO = 20.0;
-    static final double PRECIO_PESADO = 35.0;
+    static final double PRECIO_BASICO = 20.0; //Precio del servicio basico
+    static final double PRECIO_PESADO = 35.0; //Precio del servicio pesado
     static final double PORCENTAJE_DESCUENTO = 0.20; // 20% de descuento
     static final double IVA_PORCENTAJE = 0.16; //IVA
     static final double PESO_MINIMO = 5.0; //Peso minimo para aplicar descuento
+    static final int MAX_REGISTROS = 10; //Limite de registros
+
+    static String[] nombres = new String[MAX_REGISTROS];
+    static String[] telefonos = new String[MAX_REGISTROS];
+    static double[] pesos = new double[MAX_REGISTROS];
+    static String[] servicios = new String[MAX_REGISTROS];
+    static String[] pagosMetodo = new String[MAX_REGISTROS];
+    static double[] totales = new double[MAX_REGISTROS];
+
+    static String nombreBuscado = "";
     
     static String nombre = "";
     static String numcel = "";
@@ -37,8 +47,9 @@ public class Menu_Principal{
         System.out.println("Seleccione una opcion: ");
         System.out.println("1• Registrarse");
         System.out.println("2• Servicios");
-        System.out.println("3• Reportes");
-        System.out.println("4• Salir");
+        System.out.println("3• Ticket");
+        System.out.println("4• Registros");
+        System.out.println("5• Salir");
     }
 
 
@@ -49,17 +60,17 @@ public class Menu_Principal{
         System.out.println("================================");
         
         do{
-            System.out.println(" Nombre del cliente ");
+            System.out.println(" Nombre del cliente: ");
                 nombre = sc.nextLine().trim();
                 if(nombre.length() < 3){
                     System.out.println("El nombre debe tener al menos 3 caracteres, vuelve a intentarlo.");
                 }else if(!nombre.matches("[\\p{L} ]+")){
-                    System.out.println("El nombre solo puede tener letras y espacios, vuelve a intetarlo.");
+                    System.out.println("El nombre solo puede tener letras y espacios, vuelve a intentarlo.");
                 }
         } while (nombre.length() < 3 || !nombre.matches("[\\p{L} ]+"));
 
         do{
-            System.out.println(" Numero de telefono ");
+            System.out.println(" Numero de telefono: ");
             numcel = sc.nextLine();
                 if(numcel.length() < 10){
                 System.out.println("El número telefonico debe incluir solo 10 numeros y no letras, vuelve a intentarlo.");
@@ -69,7 +80,7 @@ public class Menu_Principal{
         }while (numcel.length() < 10 || !numcel.matches("\\d{10}"));
 
         while(opMetodoPago != 1 && opMetodoPago != 2){
-            System.out.println(" Tipo de servicio: ");
+            System.out.println(" Método de pago: ");
             System.out.println(" 1• Efectivo ");
             System.out.println(" 2• Tarjeta ");
             if (sc.hasNextInt()) {
@@ -80,8 +91,7 @@ public class Menu_Principal{
                 } 
             }else{
                 System.out.println("No puedes ingresar letras, vuelve a intentarlo usando números.");
-                sc.nextLine(); 
-                opMetodoPago = 0;
+                sc.nextLine();     
             }    
         }
         if(opMetodoPago == 1){
@@ -90,7 +100,6 @@ public class Menu_Principal{
             metodoPago = "Tarjeta";
         }      
     }
-
 
 
     public static void menuServicios(){
@@ -110,15 +119,14 @@ public class Menu_Principal{
             }else{
                 System.out.println("No puedes ingresar letras, vuelve a intentarlo usando números.");
                 sc.nextLine(); 
-                opServicio = 0;
             }
         }                                      
         do{ 
-            System.out.println(" Peso de la ropa (Kg) ");
+            System.out.println(" Peso de la ropa (Kg): ");
             if (sc.hasNextDouble()) {
                 peso = sc.nextDouble();   
-                if (peso <= 0) {
-                    System.out.println("El peso no puede ser cero o negativo, vuelve a intentarlo.");
+                if (peso <= 0 && peso >= 50) {
+                    System.out.println("El peso debe ser mayor a 0 y maximo 50 kg.");
                 }
             } else {
                 System.out.println("No puedes ingresar letras, vuelve a intentarlo usando números.");
@@ -149,6 +157,128 @@ public class Menu_Principal{
         System.out.println("Descuento: -$" + descuento);
         System.out.println("IVA: +$" + iva);
         System.out.println("Total: $" + total);        
+    }
+
+
+
+    public static void menuRegistros(){
+        if(contadorServicios == 0){
+            System.out.println("No hay registros guardados");
+        }else{
+            int opRegistros = 0;            
+            System.out.println("================================");
+            System.out.println("REGISTROS");
+            System.out.println("================================");
+            while(opRegistros != 1 && opRegistros != 2){
+                System.out.println(" Seleccione una opcion: ");
+                System.out.println(" 1• Ver todos los registros");
+                System.out.println(" 2• Buscar por nombre");                         
+                if(sc.hasNextInt()){
+                    opRegistros = sc.nextInt();
+                    sc.nextLine();
+                    if(opRegistros != 1 && opRegistros != 2){
+                        System.out.println("Opcion invalida, vuelve a intentarlo.");
+                    }
+                }else{
+                    System.out.println("No puedes ingresar letras, vuelve a intentarlo usando números.");
+                    sc.nextLine();
+                }
+            }
+            if(opRegistros == 1){   
+            System.out.println("================================");
+            System.out.println("TODOS LOS REGISTROS");
+            System.out.println("================================");
+            mostrarRegistros();         
+            }else if(opRegistros == 2){
+                System.out.println("================================");
+                System.out.println("BUSCAR REGISTRO ");
+                System.out.println("================================");
+                do{
+                    System.out.println(" Nombre que desea buscar: ");
+                        nombreBuscado = sc.nextLine().trim();
+                        if(nombreBuscado.length() < 3){
+                            System.out.println("El nombre debe tener al menos 3 caracteres, vuelve a intentarlo.");
+                        }else if(!nombreBuscado.matches("[\\p{L} ]+")){
+                            System.out.println("El nombre solo puede tener letras y espacios, vuelve a intetarlo.");
+                        }
+                } while (nombreBuscado.length() < 3 || !nombreBuscado.matches("[\\p{L} ]+"));
+                buscarNombre(nombreBuscado);
+            }
+        }
+    }
+
+
+
+    public static void ordenarPorNombre(){
+        String auxTexto;
+        double auxNumero;
+        for(int i = 0; i < contadorServicios - 1; i++){
+            for(int j = 0; j < contadorServicios - 1 - i; j++){
+                if(nombres[j].compareToIgnoreCase(nombres[j + 1]) > 0){
+                    auxTexto = nombres[j];
+                    nombres[j] = nombres[j + 1];
+                    nombres[j + 1] = auxTexto;
+
+                    auxTexto = telefonos[j];
+                    telefonos[j] = telefonos[j + 1];
+                    telefonos[j + 1] = auxTexto;
+
+                    auxNumero = pesos[j];
+                    pesos[j] = pesos[j + 1];
+                    pesos[j + 1] = auxNumero;
+
+                    auxTexto = servicios[j];
+                    servicios[j] = servicios[j + 1];
+                    servicios[j + 1] = auxTexto;
+
+                    auxTexto = pagosMetodo[j];
+                    pagosMetodo[j] = pagosMetodo[j + 1];
+                    pagosMetodo[j + 1] = auxTexto;
+
+                    auxNumero = totales[j];
+                    totales[j] = totales[j + 1];
+                    totales[j + 1] = auxNumero;
+                }
+            }
+        }
+    }
+
+
+
+    public static void mostrarRegistros(){  
+        for(int i = 0; i < contadorServicios; i++){
+            System.out.println("Registro #" + (i + 1));
+            System.out.println("Nombre: " + nombres[i]);
+            System.out.println("Num. celular: " + telefonos[i]);
+            System.out.println("Peso de ropa: " + pesos[i] + "kg");
+            System.out.println("Tipo de servicio: " + servicios[i]);
+            System.out.println("Método de pago: " + pagosMetodo[i]);
+            System.out.println("Total: $" + totales[i]);
+            System.out.println("--------------------------------");
+        }
+    }
+
+
+
+    static void buscarNombre(String nombreBuscado) {
+        boolean encontrado = false;
+        for (int i = 0; i < contadorServicios; i++) {
+            if (nombres[i].equalsIgnoreCase(nombreBuscado)) {
+                encontrado = true;
+                System.out.println("Registro #" + (i + 1));
+                System.out.println("Nombre: " + nombres[i]);
+                System.out.println("Num. celular: " + telefonos[i]);
+                System.out.println("Peso de ropa: " + pesos[i] + "kg");
+                System.out.println("Tipo de servicio: " + servicios[i]);
+                System.out.println("Método de pago: " + pagosMetodo[i]);
+                System.out.println("Total: $" + totales[i]);
+                System.out.println("--------------------------------");
+            }
+        }
+        if(!encontrado){
+            System.out.println(nombreBuscado + " no está registrado.");
+        }
+        
     }
 
 
@@ -189,6 +319,33 @@ public class Menu_Principal{
 
 
 
+    public static void guardarRegistro(){
+        nombres[contadorServicios] = nombre;
+        telefonos[contadorServicios] = numcel;
+        pesos[contadorServicios] = peso;
+        servicios[contadorServicios] = tipoServicio;
+        pagosMetodo[contadorServicios] = metodoPago;
+        totales[contadorServicios] = total;
+        contadorServicios++;
+    }
+
+
+    
+    public static void reiniciarDatos(){
+        nombre = "";
+        numcel = "";
+        peso = 0;
+        opServicio = 0;
+        tipoServicio = "";
+        opMetodoPago = 0;
+        metodoPago = "";
+
+        registrado = false;
+        servicioActivo = false;
+    }
+
+
+
     public static boolean deseaContinuar(){
         int opcion = 0;
         do{
@@ -202,21 +359,6 @@ public class Menu_Principal{
         }while(opcion > 2 || opcion <= 0);
         
         return opcion == 1;
-    }
-
-
-
-    public static void reiniciarDatos(){
-        nombre = "";
-        numcel = "";
-        peso = 0;
-        opServicio = 0;
-        tipoServicio = "";
-        opMetodoPago = 0;
-        metodoPago = "";
-
-        registrado = false;
-        servicioActivo = false;
     }
 
 
@@ -236,50 +378,65 @@ public class Menu_Principal{
 
 
     public static void main(String args[]){
-        int opMainMenu;       
+        int opMainMenu = 0;       
         do{
             menuPrincipal();
-            opMainMenu = sc.nextInt();
-            sc.nextLine(); 
-            switch (opMainMenu){
-                case 1: 
-                        menuRegistro(); 
-                        registrado = true;
-                        if(!deseaContinuar()){
-                            reiniciarDatos();
-                            break;
-                        }                                   
-                case 2:
-                        if(registrado){
-                            menuServicios();
-                            servicioActivo = true;
+            if(sc.hasNextInt()){
+                opMainMenu = sc.nextInt();
+                sc.nextLine(); 
+                switch(opMainMenu){
+                    case 1: 
+                            if(contadorServicios == MAX_REGISTROS){
+                                System.out.println("Ya no hay espacio para más registros");
+                                volver();
+                                break;
+                            }
+                            menuRegistro(); 
+                            registrado = true;
                             if(!deseaContinuar()){
                                 reiniciarDatos();
                                 break;
+                            }                                   
+                    case 2:
+                            if(registrado){
+                                menuServicios();
+                                servicioActivo = true;
+                                if(!deseaContinuar()){
+                                    reiniciarDatos();
+                                    break;
+                                }
+                            }else{
+                                System.out.println("No estas registrado");
+                                volver();
+                                break;                   
+                            }                       
+                    case 3:
+                            if(servicioActivo){
+                                menuTiket();  
+                                guardarRegistro();
+                                reiniciarDatos();                          
+                                volver();
+                                break;           
+                            }else{
+                                System.out.println("No tienes un servicio activo");
+                                volver();
+                                break;                  
                             }
-                        }else{
-                            System.out.println("No estas registrado");
+                    case 4:
+                            ordenarPorNombre();
+                            menuRegistros();
                             volver();
-                            break;                   
-                        }                       
-                case 3:
-                        if(servicioActivo){
-                            menuTiket();  
-                            reiniciarDatos();
-                            contadorServicios ++;                          
-                            volver();
-                            break;           
-                        }else{
-                            System.out.println("No tienes un servicio activo");
-                            volver();
-                            break;                  
-                        }
-                case 4: 
-                        menuSalir();
-                        break;
-                default: System.out.println("Opcion erronea");
+                            break; 
+                    case 5: 
+                            menuSalir();
+                            break;
+                    default: System.out.println("Opcion erronea");
+                }
+            }else{
+                System.out.println("No puedes ingresar letras, vuelve a intentarlo usando números.");
+                sc.nextLine();
             }
-        }while(opMainMenu != 4);
-        sc.close();
+        }while(opMainMenu != 5);
+            sc.close();
     }
-}
+}    
