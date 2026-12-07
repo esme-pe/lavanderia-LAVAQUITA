@@ -57,7 +57,7 @@ public class Menu_Principal{
         System.out.println("LAVANDERIA LAVAQUITA");
         System.out.println("================================");
         System.out.println("Seleccione una opcion: ");
-        System.out.println("1• Registrarse");
+        System.out.println("1• Registro cliente");
         System.out.println("2• Servicios");
         System.out.println("3• Ticket");
         System.out.println("4• Registros");
@@ -89,28 +89,7 @@ public class Menu_Principal{
                 }else if(!numcel.matches("\\d{10}")){
                     System.out.println("El número telefonico debe incluir solo 10 numeros y no letras, vuelve a intentarlo.");
                 }
-        }while (numcel.length() < 10 || !numcel.matches("\\d{10}"));
-
-        while(opMetodoPago != 1 && opMetodoPago != 2){
-            System.out.println(" Método de pago: ");
-            System.out.println(" 1• Efectivo ");
-            System.out.println(" 2• Tarjeta ");
-            if (sc.hasNextInt()) {
-                opMetodoPago = sc.nextInt();
-                sc.nextLine();
-                if(opMetodoPago != 1 && opMetodoPago != 2){
-                    System.out.println("opcion invalida, vuelve a intentarlo.");
-                } 
-            }else{
-                System.out.println("No puedes ingresar letras, vuelve a intentarlo usando números.");
-                sc.nextLine();     
-            }    
-        }
-        if(opMetodoPago == 1){
-            metodoPago = "Efectivo";
-        }else{
-            metodoPago = "Tarjeta";
-        }      
+        }while (numcel.length() < 10 || !numcel.matches("\\d{10}"));     
     }
 
 
@@ -148,6 +127,27 @@ public class Menu_Principal{
         } while (peso <= 0 || peso >= 50);
     
         sc.nextLine();
+
+        while(opMetodoPago != 1 && opMetodoPago != 2){
+            System.out.println(" Método de pago: ");
+            System.out.println(" 1• Efectivo ");
+            System.out.println(" 2• Tarjeta ");
+            if (sc.hasNextInt()) {
+                opMetodoPago = sc.nextInt();
+                sc.nextLine();
+                if(opMetodoPago != 1 && opMetodoPago != 2){
+                    System.out.println("opcion invalida, vuelve a intentarlo.");
+                } 
+            }else{
+                System.out.println("No puedes ingresar letras, vuelve a intentarlo usando números.");
+                sc.nextLine();     
+            }    
+        }
+        if(opMetodoPago == 1){
+            metodoPago = "Efectivo";
+        }else{
+            metodoPago = "Tarjeta";
+        } 
 
         //Funsion para calculos:
         calcularTotal(peso, opServicio);
