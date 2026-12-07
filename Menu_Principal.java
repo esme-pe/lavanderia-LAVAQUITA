@@ -46,6 +46,12 @@ public class Menu_Principal{
 
 
 
+    //---------------------------------------------------------
+    //                   Funciones del menú
+    //---------------------------------------------------------
+
+
+
     public static void menuPrincipal(){
         System.out.println("================================");
         System.out.println("LAVANDERIA LAVAQUITA");
@@ -199,19 +205,24 @@ public class Menu_Principal{
                 System.out.println("================================");
                 System.out.println("BUSCAR REGISTRO ");
                 System.out.println("================================");
-                do{
-                    System.out.println(" Nombre que desea buscar: ");
-                        nombreBuscado = sc.nextLine().trim();
-                        if(nombreBuscado.length() < 3){
-                            System.out.println("El nombre debe tener al menos 3 caracteres, vuelve a intentarlo.");
-                        }else if(!nombreBuscado.matches("[\\p{L} ]+")){
-                            System.out.println("El nombre solo puede tener letras y espacios, vuelve a intetarlo.");
-                        }
-                } while (nombreBuscado.length() < 3 || !nombreBuscado.matches("[\\p{L} ]+"));
                 buscarNombre(nombreBuscado);
             }
         }
     }
+
+
+
+    public static void menuSalir(){
+        System.out.println("--------------------------------");
+        System.out.println("Servicios realizados: " + contadorServicios);
+        System.out.println("¡Vuelva pronto!");
+    }
+
+
+
+    //---------------------------------------------------------
+    //                Funciones de registros
+    //---------------------------------------------------------
 
 
 
@@ -268,6 +279,15 @@ public class Menu_Principal{
 
     static void buscarNombre(String nombreBuscado) {
         boolean encontrado = false;
+        do{
+            System.out.println(" Nombre que desea buscar: ");
+            nombreBuscado = sc.nextLine().trim();
+            if(nombreBuscado.length() < 3){
+                System.out.println("El nombre debe tener al menos 3 caracteres, vuelve a intentarlo.");
+            }else if(!nombreBuscado.matches("[\\p{L} ]+")){
+                System.out.println("El nombre solo puede tener letras y espacios, vuelve a intetarlo.");
+            }
+        } while (nombreBuscado.length() < 3 || !nombreBuscado.matches("[\\p{L} ]+"));
         for (int i = 0; i < contadorServicios; i++) {
             if (nombres[i].equalsIgnoreCase(nombreBuscado)) {
                 encontrado = true;
@@ -285,42 +305,6 @@ public class Menu_Principal{
             System.out.println(nombreBuscado + " no está registrado.");
         }
         
-    }
-
-
-
-    public static void menuSalir(){
-        System.out.println("--------------------------------");
-        System.out.println("Servicios realizados: " + contadorServicios);
-        System.out.println("¡Vuelva pronto!");
-    }
-
-
-
-    public static double obtenerPrecioPorKg(int opServicio){
-        double precio = 0;
-        if(opServicio == 1){
-            precio = PRECIO_BASICO;
-            tipoServicio = "Básico";
-        } else if(opServicio == 2){
-            precio = PRECIO_PESADO;
-            tipoServicio = "Pesado";
-        }
-        return precio;
-    }
-
-
-
-    public static double calcularTotal(double peso, int tiposervicio){
-        precioPorKg = obtenerPrecioPorKg(tiposervicio);
-        subtotal = peso * precioPorKg;
-        descuento = 0;
-        if(peso >= PESO_MINIMO){
-            descuento = subtotal * PORCENTAJE_DESCUENTO;
-        }
-        iva = (subtotal - descuento) * IVA_PORCENTAJE;
-        total = subtotal - descuento + iva;
-        return total;
     }
 
 
@@ -345,7 +329,6 @@ public class Menu_Principal{
         }
     }
     
-
 
 
     public static void cargarRegistros(){
@@ -374,6 +357,41 @@ public class Menu_Principal{
     }
     }
 
+
+
+    //---------------------------------------------------------
+    //                   Funciones de cálculos
+    //---------------------------------------------------------
+
+
+    
+    public static double obtenerPrecioPorKg(int opServicio){
+        double precio = 0;
+        if(opServicio == 1){
+            precio = PRECIO_BASICO;
+            tipoServicio = "Básico";
+        } else if(opServicio == 2){
+            precio = PRECIO_PESADO;
+            tipoServicio = "Pesado";
+        }
+        return precio;
+    }
+
+
+
+    public static double calcularTotal(double peso, int tiposervicio){
+        precioPorKg = obtenerPrecioPorKg(tiposervicio);
+        subtotal = peso * precioPorKg;
+        descuento = 0;
+        if(peso >= PESO_MINIMO){
+            descuento = subtotal * PORCENTAJE_DESCUENTO;
+        }
+        iva = (subtotal - descuento) * IVA_PORCENTAJE;
+        total = subtotal - descuento + iva;
+        return total;
+    }
+
+
     
     public static void reiniciarDatos(){
         nombre = "";
@@ -387,6 +405,12 @@ public class Menu_Principal{
         registrado = false;
         servicioActivo = false;
     }
+
+
+
+    //---------------------------------------------------------
+    //                 Funciones de botones
+    //---------------------------------------------------------
 
 
 
@@ -428,6 +452,12 @@ public class Menu_Principal{
                 }
         }while(opcion != 1);
     }
+
+
+
+    //---------------------------------------------------------
+    //                    Codico del main
+    //---------------------------------------------------------
 
 
 
