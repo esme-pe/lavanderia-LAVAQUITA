@@ -116,7 +116,7 @@ public class Menu_Principal{
             System.out.println(" Peso de la ropa (Kg): ");
             if (sc.hasNextDouble()) {
                 peso = sc.nextDouble();   
-                if (peso <= 0 || peso >= 50) {
+                if (peso <= 0 || peso > 50) {
                     System.out.println("El peso debe ser mayor a 0 y maximo 50 kg.");
                 }
             } else {
@@ -124,7 +124,7 @@ public class Menu_Principal{
                 sc.nextLine(); 
                 peso = 0;
             }
-        } while (peso <= 0 || peso >= 50);
+        } while (peso <= 0 || peso > 50);
     
         sc.nextLine();
 
